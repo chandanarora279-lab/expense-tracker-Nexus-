@@ -1,0 +1,258 @@
+/* ============================================================
+   tracker.css — expense tracker dashboard
+   Matches auth.css: indigo + gold, Space Grotesk + Inter
+   ============================================================ */
+
+:root{
+  --bg-1:#eef1f8;
+  --bg-2:#e6e9f4;
+  --surface:#ffffff;
+
+  --ink:#191b2e;
+  --muted:#6b7089;
+  --border:#e2e5f0;
+  --field-bg:#f7f8fc;
+
+  --panel-1:#221a52;
+  --panel-2:#3d2d8c;
+
+  --accent:#f4b63f;
+  --accent-hover:#eba91f;
+  --accent-ink:#241a55;
+
+  --focus:#7a6cf0;
+
+  --pos:#1f9d57;   --pos-bg:#eaf7f0;   --pos-border:#cdeddc;
+  --neg:#d64545;   --neg-bg:#fdeeee;   --neg-border:#f4d6d6;
+
+  --radius:22px;
+  --card-radius:16px;
+  --field-radius:12px;
+  --shadow:0 30px 60px -26px rgba(28,25,64,.4);
+
+  --font-display:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  min-height:100vh;
+  padding:32px 20px 56px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 520px at 12% 6%, #f1e8ff 0%, transparent 52%),
+    radial-gradient(900px 500px at 100% 100%, #e4ecff 0%, transparent 55%),
+    linear-gradient(135deg,var(--bg-1),var(--bg-2));
+}
+
+.container{
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2px;
+}
+.topbar .brand{
+  display:flex;align-items:center;gap:11px;
+  font-family:var(--font-display);
+  font-weight:700;font-size:1.15rem;letter-spacing:-.01em;
+}
+.topbar .brand .logo{
+  width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:1.05rem;
+  box-shadow:0 8px 18px -6px rgba(244,182,63,.75);
+}
+.btn-logout{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-body);font-weight:600;font-size:.86rem;
+  color:var(--muted);text-decoration:none;
+  padding:8px 14px;border-radius:10px;
+  border:1.5px solid var(--border);background:var(--surface);
+  transition:color .15s,border-color .15s;
+}
+.btn-logout:hover{color:var(--neg);border-color:var(--neg-border)}
+
+/* ---------- balance hero ---------- */
+.balance-hero{
+  position:relative;overflow:hidden;
+  padding:28px 30px;
+  border-radius:var(--radius);
+  color:#fff;
+  background:linear-gradient(158deg,var(--panel-2),var(--panel-1));
+  box-shadow:var(--shadow);
+}
+.balance-hero::after{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  right:-80px;top:-90px;
+  background:radial-gradient(circle at 32% 32%,
+              rgba(244,182,63,.9),rgba(244,182,63,0) 62%);
+  opacity:.5;pointer-events:none;
+}
+.balance-hero .label{
+  font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);font-weight:600;
+}
+.balance-hero .amount{
+  font-family:var(--font-display);
+  font-weight:600;font-size:2.5rem;line-height:1.1;
+  letter-spacing:-.02em;margin-top:6px;
+  position:relative;z-index:1;
+}
+
+/* ---------- income / expense ---------- */
+.inc-exp-container{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--card-radius);
+  padding:16px 18px;
+  position:relative;
+}
+.stat::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;
+}
+.stat.income::before{background:var(--pos)}
+.stat.expense::before{background:var(--neg)}
+.stat h4{
+  font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--muted);margin-left:10px;
+}
+.stat .money{
+  font-family:var(--font-display);
+  font-weight:600;font-size:1.4rem;margin-top:4px;margin-left:10px;
+}
+.stat.income .money{color:var(--pos)}
+.stat.expense .money{color:var(--neg)}
+
+/* ---------- section titles ---------- */
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);
+  font-weight:600;font-size:1.05rem;letter-spacing:-.01em;
+  margin-top:8px;
+}
+.section-title .count{
+  font-family:var(--font-body);
+  font-size:.74rem;font-weight:600;
+  color:var(--muted);
+  background:var(--field-bg);border:1px solid var(--border);
+  padding:2px 9px;border-radius:20px;
+}
+
+/* ---------- history ---------- */
+.list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.list li{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:4px solid var(--border);
+  border-radius:var(--field-radius);
+  padding:13px 14px;
+  font-size:.95rem;
+  transition:box-shadow .15s,transform .12s;
+}
+.list li:hover{box-shadow:0 10px 24px -14px rgba(28,25,64,.35)}
+.list li.plus{border-left-color:var(--pos)}
+.list li.minus{border-left-color:var(--neg)}
+.list li .desc{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list li .amount{font-family:var(--font-display);font-weight:600;white-space:nowrap}
+.list li.plus .amount{color:var(--pos)}
+.list li.minus .amount{color:var(--neg)}
+.delete-btn{
+  display:grid;place-items:center;
+  width:28px;height:28px;flex:0 0 auto;
+  border:0;background:transparent;color:var(--muted);
+  border-radius:8px;cursor:pointer;text-decoration:none;
+  transition:background .15s,color .15s;
+}
+.delete-btn:hover{background:var(--neg-bg);color:var(--neg)}
+.delete-btn svg{width:15px;height:15px}
+
+/* empty state */
+.empty{
+  text-align:center;padding:26px 16px;
+  color:var(--muted);font-size:.92rem;
+  background:var(--surface);border:1px dashed var(--border);
+  border-radius:var(--card-radius);
+}
+
+/* ---------- add form ---------- */
+.card-form{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--card-radius);
+  padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.form-control{display:flex;flex-direction:column;gap:6px}
+.form-control label{
+  font-size:.85rem;font-weight:600;color:var(--ink);
+}
+.form-control label small{font-weight:400;color:var(--muted)}
+.form-control input{
+  width:100%;font-family:inherit;font-size:.96rem;color:var(--ink);
+  padding:13px 14px;
+  background:var(--field-bg);
+  border:1.5px solid var(--border);
+  border-radius:var(--field-radius);outline:none;
+  transition:border-color .16s,box-shadow .16s,background .16s;
+}
+.form-control input::placeholder{color:#9aa0b5}
+.form-control input:focus{
+  border-color:var(--focus);background:#fff;
+  box-shadow:0 0 0 4px rgba(122,108,240,.15);
+}
+.btn{
+  width:100%;padding:14px;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;
+  color:var(--accent-ink);background:var(--accent);
+  border:0;border-radius:var(--field-radius);cursor:pointer;
+  transition:background .16s,transform .12s;
+  box-shadow:0 14px 26px -12px rgba(244,182,63,.85);
+}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- messages ---------- */
+.messages{list-style:none;display:flex;flex-direction:column;gap:8px}
+.messages li{
+  padding:12px 15px;border-radius:12px;font-size:.9rem;font-weight:500;
+  background:var(--neg-bg);color:#b23b3b;border:1px solid var(--neg-border);
+}
+.messages li.success{background:var(--pos-bg);color:#1c7a48;border-color:var(--pos-border)}
+.messages li.info{background:#eef1ff;color:#4b46c0;border-color:#d9dcff}
+
+/* ---------- toast notification ---------- */
+.notification-container{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;
+  padding:13px 20px;border-radius:12px;font-size:.9rem;font-weight:500;
+  box-shadow:0 20px 40px -16px rgba(0,0,0,.5);
+  transition:transform .3s cubic-bezier(.2,.8,.25,1);
+  z-index:100;
+}
+.notification-container.show{transform:translate(-50%,0)}
+
+@media (max-width:420px){
+  .balance-hero .amount{font-size:2.1rem}
+  .stat .money{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}

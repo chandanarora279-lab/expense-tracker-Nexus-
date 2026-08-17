@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-card">
+  <aside class="auth-brand">
+    <div class="brand-mark"><span class="brand-logo">N</span> Nexus</div>
+    <div class="brand-copy">
+      <h2>Join the conversation.</h2>
+      <p>Create your account in under a minute and start sharing.</p>
+    </div>
+    <ul class="brand-points">
+      <li><span>Free forever, no ads</span></li>
+      <li><span>Full control of your privacy</span></li>
+      <li><span>Built for real connection</span></li>
+    </ul>
+  </aside>
+
+  <section class="auth-form-wrap">
+    <div class="auth-head">
+      <h1>Create account</h1>
+      <p>Just a few details to get you started.</p>
+    </div>
+
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field-row">
+        <div class="field">
+          <input type="text" name="first_name" id="id_first_name" placeholder=" ">
+          <label for="id_first_name">First name</label>
+        </div>
+        <div class="field">
+          <input type="text" name="last_name" id="id_last_name" placeholder=" ">
+          <label for="id_last_name">Last name</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <input type="text" name="username" id="id_username" placeholder=" " autocomplete="username" required>
+        <label for="id_username">Username</label>
+      </div>
+
+      <div class="field">
+        <input type="email" name="email" id="id_email" placeholder=" " autocomplete="email">
+        <label for="id_email">Email address</label>
+      </div>
+
+      <div class="field">
+        <input type="password" name="password" id="id_password" placeholder=" " autocomplete="new-password" required>
+        <label for="id_password">Password</label>
+        <button type="button" class="toggle-pass" data-target="id_password">Show</button>
+      </div>
+
+      <button type="submit" class="btn-submit">Create account</button>
+    </form>
+
+    <p class="switch">Already have an account? <a href="{% url 'login_page' %}">Sign in</a></p>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('.toggle-pass').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = document.getElementById(btn.dataset.target);
+      var on = f.type === 'password';
+      f.type = on ? 'text' : 'password';
+      btn.textContent = on ? 'Hide' : 'Show';
+    });
+  });
+</script>
+</body>
+</html>

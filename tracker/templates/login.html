@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-card">
+  <aside class="auth-brand">
+    <div class="brand-mark"><span class="brand-logo">N</span> Nexus</div>
+    <div class="brand-copy">
+      <h2>Welcome back to your circle.</h2>
+      <p>Pick up right where you left off — your feed is waiting.</p>
+    </div>
+    <ul class="brand-points">
+      <li><span>Real-time feed &amp; updates</span></li>
+      <li><span>Private, secure by default</span></li>
+      <li><span>Your people, one tap away</span></li>
+    </ul>
+  </aside>
+
+  <section class="auth-form-wrap">
+    <div class="auth-head">
+      <h1>Sign in</h1>
+      <p>Enter your details to continue.</p>
+    </div>
+
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <input type="text" name="username" id="id_username" placeholder=" " autocomplete="username" required>
+        <label for="id_username">Username</label>
+      </div>
+
+      <div class="field">
+        <input type="password" name="password" id="id_password" placeholder=" " autocomplete="current-password" required>
+        <label for="id_password">Password</label>
+        <button type="button" class="toggle-pass" data-target="id_password">Show</button>
+      </div>
+
+      <div class="form-meta">
+        <label><input type="checkbox" name="remember"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">Sign in</button>
+    </form>
+
+    <p class="switch">Don't have an account? <a href="{% url 'registration' %}">Create one</a></p>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('.toggle-pass').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = document.getElementById(btn.dataset.target);
+      var on = f.type === 'password';
+      f.type = on ? 'text' : 'password';
+      btn.textContent = on ? 'Hide' : 'Show';
+    });
+  });
+</script>
+</body>
+</html>

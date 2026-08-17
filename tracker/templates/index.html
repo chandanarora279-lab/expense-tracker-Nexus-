@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+{% block start %}
+
+{# Ideally move these two <link> tags into base.html's <head>. #}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/tracker.css' %}">
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand"><span class="logo">₹</span> Expense Tracker</div>
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'logout_page' %}" class="btn-logout">Logout</a>
+        {% endif %}
+    </div>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="balance-hero">
+        <div class="label">Your balance</div>
+        <div class="amount" id="balance">₹{{ balance }}</div>
+    </div>
+
+    <div class="inc-exp-container">
+        <div class="stat income">
+            <h4>Income</h4>
+            <p class="money" id="money-plus">+₹{{ income }}</p>
+        </div>
+        <div class="stat expense">
+            <h4>Expenses</h4>
+            <p class="money" id="money-minus">₹{{ expense }}</p>
+        </div>
+    </div>
+
+    <div class="section-title">History <span class="count">{{ transactions|length }}</span></div>
+
+    <ul class="list" id="list">
+        {% for transaction in transactions %}
+        <li class="{% if transaction.isNegative %}minus{% else %}plus{% endif %}">
+            <span class="desc">{{ transaction.description }}</span>
+            <span class="amount">₹{{ transaction.amount }}</span>
+            <a href="{% url 'deleteTransaction' transaction.uuid %}" class="delete-btn" aria-label="Delete transaction">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </a>
+        </li>
+        {% empty %}
+        <li class="empty" style="border-left:1px dashed var(--border)">No transactions yet. Add your first one below.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="section-title">Add new transaction</div>
+
+    <form id="form" class="card-form" method="post">
+        {% csrf_token %}
+        <div class="form-control">
+            <label for="text">Description</label>
+            <input type="text" name="description" id="text" placeholder="Enter description...">
+        </div>
+        <div class="form-control">
+            <label for="amount">Amount <small>(-100 = expense, 100 = income)</small></label>
+            <input type="number" name="amount" id="amount" placeholder="Enter amount...">
+        </div>
+        <button class="btn" type="submit">Add transaction</button>
+    </form>
+
+</div>
+
+<!-- Toast notification -->
+<div class="notification-container" id="notification">
+    <p style="margin:0">Please add a description and amount</p>
+</div>
+
+<script>
+    // Client-side guard: block empty submits and show the toast.
+    (function () {
+        var form = document.getElementById('form');
+        var toast = document.getElementById('notification');
+        var timer;
+
+        function showToast(msg) {
+            if (msg) toast.querySelector('p').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(timer);
+            timer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
+        }
+
+        form.addEventListener('submit', function (e) {
+            var desc = document.getElementById('text').value.trim();
+            var amount = document.getElementById('amount').value.trim();
+            if (!desc || !amount) {
+                e.preventDefault();
+                showToast('Please add a description and amount');
+            }
+        });
+    })();
+</script>
+
+{% endblock %}
